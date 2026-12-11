@@ -115,14 +115,14 @@ linked artifact disagree, the artifact wins.
 
 ## The 23-second tour
 
-[![The Bullpen - 23-second launch video](brag-output/brag.jpg)](brag-output/brag.mp4)
+[![The Bullpen - 23-second launch video](demo/demo.jpg)](demo/demo.mp4)
 
-[`brag-output/brag.mp4`](brag-output/brag.mp4) - the site going to press in its editorial
+[`demo/demo.mp4`](demo/demo.mp4) - the site going to press in its editorial
 edition: the games board, a calibrated next-pitch forecast that says it is not an accuracy
 claim, and the systems register, where a retrain that finished unattended in 96.8 minutes
 still waits on a human promotion. Built from this repo's own tokens, fonts and components
 (game rows and probabilities are illustrative); source and build notes in
-[`brag-output/composition/`](brag-output/composition/README.md).
+[`demo/composition/`](demo/composition/README.md).
 
 ## Screenshots
 

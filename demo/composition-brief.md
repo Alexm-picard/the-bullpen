@@ -2,12 +2,12 @@
 
 ## Objective
 
-Create a short launch-style brag video for The Bullpen's new editorial "Front Page" edition.
+Create a short launch video for The Bullpen's new editorial "Front Page" edition.
 
 ## Output
 
-- Composition directory: `brag-output/composition/`
-- Rendered video: `brag-output/brag.mp4`
+- Composition directory: `demo/composition/`
+- Rendered video: `demo/demo.mp4`
 - Format: landscape - 1920x1080, 30 fps
 - Duration: 22.6 seconds
 
@@ -18,7 +18,8 @@ Create a short launch-style brag video for The Bullpen's new editorial "Front Pa
   `frontend/src/components/games/scoreboard.tsx`, `slate-lines.ts`, `outcome-agate.tsx`,
   `game-account.ts`, `frontend/src/data/game-claims.ts`, `frontend/src/data/games-claims.ts`,
   `frontend/src/pages/ops/ops-page.tsx`, `docs/screenshots/{games,game,ops}.png`,
-  `docs/postmortems/2026-08-03_pitcher-form-silent-staleness.md`, prior `brag-output/brag-plan.md`
+  `docs/postmortems/2026-08-03_pitcher-form-silent-staleness.md`, and the storyboard plan (kept
+  outside the repo)
 - Product name: The Bullpen (thebullpen.net)
 - Tagline / strongest claim: "The wrapper is the project; the models are the excuse."
 - Key UI to recreate: the /games board headline + ruled columns, the game page's "The next pitch,
@@ -61,7 +62,7 @@ Create a short launch-style brag video for The Bullpen's new editorial "Front Pa
 
 ## Storyboard
 
-Use the storyboard in `brag-plan.md` as the creative contract.
+The storyboard plan (kept outside the repo) was the creative contract. Its scenes:
 
 1. Going to press - 3.6s - masthead, dateline, H1 slam, three ruled columns, click red link
 2. The next pitch, by outcome - 6.2s - agate fills, ink weight on top row, caption holds
