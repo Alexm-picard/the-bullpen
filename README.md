@@ -34,30 +34,34 @@ Jump to: [the 23-second tour](#the-23-second-tour) ·
 Every figure below is dated and carries its verification source; when a number here and a
 linked artifact disagree, the artifact wins.
 
-<!-- SHELF: 2026-10 docs/capacity.md (N1 section) -->
+<!-- SHELF: 2027-04 docs/capacity.md section 7 (box run 2026-07-07); re-checked against the artifact 2026-12-10 -->
 
 - **p99 latency 34 ms, 300 req/s** verified capacity on the single box -
-  [`docs/capacity.md`](docs/capacity.md), box-confirmed.
+  [`docs/capacity.md`](docs/capacity.md), box-confirmed 2026-07-07.
 - **One unattended retrain proven end-to-end**: a queued trigger retrained the serving
   batted-ball model on ~1.2M rows and registered the candidate in **96.8 minutes with zero
   interventions** (2026-07-15). Getting there took 16 attempts across 6 root causes, each
   fixed with a regression test - the ledger is
   [`2026-07-15_c31-retrain-saga.md`](docs/postmortems/2026-07-15_c31-retrain-saga.md).
-  <!-- SHELF: 2026-11 registry evalMetrics for battedball_outcome (GET /v1/ops/registry/all) -->
+  <!-- SHELF: 2027-04 docs/postmortems/2026-07-15_c31-retrain-saga.md ("The quality headline") + decision [178]; re-checked against both 2026-12-10. Registry evalMetrics (GET /v1/ops/registry/all) when the API is back -->
 
 - **Per-park calibration, val-2025 (n=123,345): mean ECE 0.00587 -> 0.00058 after
   isotonic, 30/30 parks improved** - registry `evalMetrics` for `battedball_outcome`.
-  <!-- SHELF: 2026-11 grep -rc '@Test' backend/src/test; grep -rc 'def test_' training/tests; frontend vitest summary -->
-- **2,400+ tests across three stacks** (1,000+ backend, 800+ training incl. the four
-  fault-injected temporal-leakage suites, 500+ frontend) behind regression-floor coverage
-  gates - counts as of 2026-08-16; read current numbers from the latest CI run.
-  <!-- SHELF: 2026-11 grep -c '^`\[' docs/decisions.md; ls docs/adr/[0-9]*.md | wc -l -->
-- **193 numbered decisions, 17 ADRs, 6 postmortems, 8 restore/reboot drill reports**
-  (as of 2026-08-16) - [`docs/decisions.md`](docs/decisions.md), [`docs/adr/`](docs/adr/),
+  <!-- SHELF: 2027-04 counted 2026-12-10: grep -rhE '^\s*@Test(\s|\(|$)' backend/src/test | wc -l = 1065; grep -rhE '^\s*(async )?def test_' training/tests --include='*.py' | wc -l = 848; frontend npm run test:coverage = 538 passed -->
+- **2,400+ tests across three stacks** (1,065 backend, 848 training incl. the four
+  fault-injected temporal-leakage suites, 538 frontend) behind regression-floor coverage
+  gates - counts as of 2026-12-10; read current numbers from the latest CI run.
+  <!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 214; ls docs/adr/[0-9]*.md | wc -l = 17; ls docs/postmortems/*.md minus README.md = 6; ls docs/drills/*restore* docs/drills/*reboot* | wc -l = 8 -->
+- **214 numbered decisions, 17 ADRs, 6 postmortems, 8 restore/reboot drill reports**
+  (as of 2026-12-10) - [`docs/decisions.md`](docs/decisions.md), [`docs/adr/`](docs/adr/),
   [`docs/postmortems/`](docs/postmortems/), [`docs/drills/`](docs/drills/).
-  <!-- SHELF: 2026-10 curl -s https://api.thebullpen.net/v3/api-docs | jq '.paths|length' -->
-- **52-path REST API** (as of 2026-08-16), Schemathesis-fuzzed every CI run against the
-  live `/v3/api-docs` spec.
+  <!-- SHELF: 2027-04 counted 2026-12-10: grep -cE '^\s*- alert:' infra/prometheus/rules/bullpen-alerts.yml = 34 -->
+- **34 Prometheus alert rules** (as of 2026-12-10) -
+  [`infra/prometheus/rules/bullpen-alerts.yml`](infra/prometheus/rules/bullpen-alerts.yml).
+  <!-- SHELF: 2027-04 curl -s https://api.thebullpen.net/v3/api-docs | jq '.paths|length' (needs the live API; last verified 2026-08-16) -->
+- **52-path REST API** (as of 2026-08-16; last verified 2026-08-16, site offline for the
+  off-season), Schemathesis-fuzzed every CI run against the `/v3/api-docs` spec of a
+  freshly booted instance.
 
 ## What's interesting about it
 
@@ -140,7 +144,9 @@ Four model families hold CHAMPION stage; each was promoted through the human-gat
 evidence pipeline, and each carries the caveat its own gate defined. Live stages are
 readable at `GET /v1/ops/registry/all`.
 
-<!-- SHELF: 2026-10 GET https://api.thebullpen.net/v1/ops/registry/all (stages); decisions [141] [177] [182] [183] -->
+_Stages last verified 2026-10-11; site offline for the off-season._
+
+<!-- SHELF: 2027-04 GET https://api.thebullpen.net/v1/ops/registry/all (stages; needs the live API, last verified 2026-10-11 per frontend/src/data/ops-claims.ts); decisions [141] [177] [182] [183] -->
 
 | Family                  | What it predicts                                                                                                                   | Stage (2026-08-16)                                                                                                                                       | The honest caveat                                                                                                                                                                              |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -223,13 +229,13 @@ re-litigating:
 
 - [System design](docs/design.md) - every locked technical choice with context.
 - [Numbered decisions log](docs/decisions.md) - chronological append-only flat log
-  (193 entries as of 2026-08-16, reversals recorded, never edited).
+  (214 entries as of 2026-12-10, reversals recorded, never edited).
 - [Phased build plan](docs/plan.md) - Phase 0 -> Phase 6, soft-cut priority list,
   two-week review cadence.
 - [`CLAUDE.md`](CLAUDE.md) - non-negotiable discipline rules.
-  <!-- SHELF: 2026-11 ls docs/adr/[0-9]*.md | wc -l -->
+  <!-- SHELF: 2027-04 counted 2026-12-10: ls docs/adr/[0-9]*.md | wc -l = 17 -->
 
-- ADRs (long-form, top ~15% of decisions): [`docs/adr/`](docs/adr/) - 17 as of 2026-08-16.
+- ADRs (long-form, top ~15% of decisions): [`docs/adr/`](docs/adr/) - 17 as of 2026-12-10.
 - [API reference](docs/api/README.md) - the live spec at
   [`/v3/api-docs`](https://api.thebullpen.net/v3/api-docs) is the source of truth and is
   Schemathesis-fuzzed every CI run; a committed snapshot rides along in
@@ -332,10 +338,10 @@ The Bullpen is a solo project, built with AI assistance, and I want to be exact 
 that means - because "AI-assisted" covers everything from "it wrote my README" to "it made
 every decision for me," and this is neither.
 
-<!-- SHELF: 2026-11 grep -c '^`\[' docs/decisions.md; ls docs/adr/[0-9]*.md | wc -l -->
+<!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 214; ls docs/adr/[0-9]*.md | wc -l = 17 -->
 
 **What I owned.** Every architectural decision on this project is mine, and every one is
-written down. The 17 ADRs and 193 numbered decision-log entries (as of 2026-08-16) aren't
+written down. The 17 ADRs and 214 numbered decision-log entries (as of 2026-12-10) aren't
 documentation I generated after the fact - they're the actual record of choices I made and
 defended: why ONNX Runtime in-process instead of a Python sidecar, why a shared-kernel read
 model instead of boundary mappers, why the pre-pitch head's promotion gate is calibration
@@ -385,7 +391,7 @@ redistributed.**
 - **Live vs. showcase is mixed** (v1) - the split is itemized in the
   ["What's live vs. showcase" box above](#whats-interesting-about-it), and every showcase
   surface is labeled as such in the UI itself.
-  <!-- SHELF: 2026-11 training/data/cross_park_sanity_report.json + physics_validation_report.json; docs/cross-park-fidelity-plan.md -->
+  <!-- SHELF: 2027-04 re-checked 2026-12-10: bias + pass rate in training/data/physics_validation_report.json; rho 0.333 and ~0.30 in decision [141]; docs/cross-park-fidelity-plan.md -->
 - **Cross-park batted-ball fidelity is a known limitation.**
   `/v1/predict/batted-ball/all-parks` is served by the registered batted-ball champion
   across the 30 parks. The ball-flight physics validation passes (bias -0.14 ft, 93% of
