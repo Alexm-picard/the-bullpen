@@ -75,7 +75,9 @@ jobs:
   # Playwright E2E activates in Phase 4 when playwright.config.ts lands.
   # Guard is on the file existence in the workspace (post-checkout), not job-level.
   e2e:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: that is now 26.04, which Playwright 1.60 cannot install browsers on.
+    # Go back to ubuntu-latest once @playwright/test supports it.
+    runs-on: ubuntu-24.04
     needs: frontend-test
     steps:
       - uses: actions/checkout@v4
