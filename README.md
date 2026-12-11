@@ -60,8 +60,8 @@ linked artifact disagree, the artifact wins.
 - **2,400+ tests across three stacks** (1,065 backend, 848 training incl. the four
   fault-injected temporal-leakage suites, 538 frontend) behind regression-floor coverage
   gates - counts as of 2026-12-10; read current numbers from the latest CI run.
-  <!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 214; ls docs/adr/[0-9]*.md | wc -l = 17; ls docs/postmortems/*.md minus README.md = 6; ls docs/drills/*restore* docs/drills/*reboot* | wc -l = 8 -->
-- **214 numbered decisions, 17 ADRs, 6 postmortems, 8 restore/reboot drill reports**
+  <!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 215; ls docs/adr/[0-9]*.md | wc -l = 17; ls docs/postmortems/*.md minus README.md = 6; ls docs/drills/*restore* docs/drills/*reboot* | wc -l = 8 -->
+- **215 numbered decisions, 17 ADRs, 6 postmortems, 8 restore/reboot drill reports**
   (as of 2026-12-10) - [`docs/decisions.md`](docs/decisions.md), [`docs/adr/`](docs/adr/),
   [`docs/postmortems/`](docs/postmortems/), [`docs/drills/`](docs/drills/).
   <!-- SHELF: 2027-04 counted 2026-12-10: grep -cE '^\s*- alert:' infra/prometheus/rules/bullpen-alerts.yml = 34 -->
@@ -240,7 +240,7 @@ re-litigating:
 
 - [System design](docs/design.md) - every locked technical choice with context.
 - [Numbered decisions log](docs/decisions.md) - chronological append-only flat log
-  (214 entries as of 2026-12-10, reversals recorded, never edited).
+  (215 entries as of 2026-12-10, reversals recorded, never edited).
 - [Phased build plan](docs/plan.md) - Phase 0 -> Phase 6, soft-cut priority list,
   two-week review cadence.
 - [`CLAUDE.md`](CLAUDE.md) - non-negotiable discipline rules.
@@ -349,10 +349,10 @@ The Bullpen is a solo project, built with AI assistance, and I want to be exact 
 that means - because "AI-assisted" covers everything from "it wrote my README" to "it made
 every decision for me," and this is neither.
 
-<!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 214; ls docs/adr/[0-9]*.md | wc -l = 17 -->
+<!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 215; ls docs/adr/[0-9]*.md | wc -l = 17 -->
 
 **What I owned.** Every architectural decision on this project is mine, and every one is
-written down. The 17 ADRs and 214 numbered decision-log entries (as of 2026-12-10) aren't
+written down. The 17 ADRs and 215 numbered decision-log entries (as of 2026-12-10) aren't
 documentation I generated after the fact - they're the actual record of choices I made and
 defended: why ONNX Runtime in-process instead of a Python sidecar, why a shared-kernel read
 model instead of boundary mappers, why the pre-pitch head's promotion gate is calibration
