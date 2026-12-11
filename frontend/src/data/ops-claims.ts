@@ -110,7 +110,7 @@ export type RosterEntry = {
  * 2026-10-11: every non-archived version with its registry stage. Re-verify on every /promote or
  * registration; the SHELF marker below expires so a stale roster surfaces in CI.
  */
-// SHELF: 2026-12 GET https://api.thebullpen.net/v1/ops/registry/all (non-archived modelName, version, stage) verified 2026-10-11; re-verify on every /promote or registration
+// SHELF: 2027-04 GET https://api.thebullpen.net/v1/ops/registry/all (non-archived modelName, version, stage) last verified 2026-10-11, site offline for the off-season; re-verify on every /promote or registration
 export const ROSTER: readonly RosterEntry[] = [
   { modelName: "pitch_outcome_pre", version: "v2", stage: "Champion" },
   { modelName: "pitch_outcome_post", version: "v1", stage: "Champion" },

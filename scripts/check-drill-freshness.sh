@@ -22,6 +22,13 @@ DRILLS_DIR="${1:-docs/drills}"
 WARN_DAYS="${DRILL_WARN_DAYS:-30}"
 FAIL_DAYS="${DRILL_FAIL_DAYS:-45}"
 
+# OFF-SEASON HOLD (decision [215]). The box is powered off between seasons, so no drill can run and
+# the FAIL above would block every PR for a reason no PR can fix. Until this date a stale record
+# warns instead of failing. The hold ends by itself: 2027-03-24 is Opening Day per the MLB Stats API
+# (seasons?season=2027, regularSeasonStartDate), and rule 8 wants a drill BEFORE the season starts.
+# If the lockout moves Opening Day, change the date in a reviewed commit; do not remove the expiry.
+HOLD_UNTIL="${DRILL_HOLD_UNTIL:-2027-03-24}"
+
 # ls+grep rather than `find -printf`: -printf is GNU-only and silently finds nothing on BSD/macOS,
 # which would mean this script could not be tested on the machine it is authored on - and an
 # untestable check is the category this repo keeps finding.
@@ -43,6 +50,11 @@ age_days=$(( ( $(date -u +%s) - drill_epoch ) / 86400 ))
 
 echo "newest drill record: ${newest} (${drill_date}, ${age_days} days ago)"
 echo "thresholds: warn ${WARN_DAYS}d, fail ${FAIL_DAYS}d"
+
+if (( age_days > FAIL_DAYS )) && [[ "$(date -u +%F)" < "$HOLD_UNTIL" ]]; then
+  echo "::warning::drill records are ${age_days} days stale (>${FAIL_DAYS}), not failing: off-season hold until ${HOLD_UNTIL} (decision [215]). Run /drill restore and /drill reboot before the season starts."
+  exit 0
+fi
 
 if (( age_days > FAIL_DAYS )); then
   echo "::error::drill records are ${age_days} days stale (>${FAIL_DAYS}). Rule 8 requires a drill AND its committed record - if a drill ran, its record was dropped in the box->Mac handoff; commit it. See docs/drills/2026-07-26_restore-from-r2.md for that exact failure."

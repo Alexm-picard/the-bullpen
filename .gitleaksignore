@@ -1,0 +1,6 @@
+# gitleaks false positives, one fingerprint per line. Every entry needs the reason it is not a secret.
+
+# infra/systemd/bullpen-stale-claim-reaper.service: `curl -u "$${BULLPEN_ADMIN_USER}:$${BULLPEN_ADMIN_PASSWORD}"`.
+# systemd-escaped variable references, resolved at runtime from the unit's EnvironmentFile; the flagged
+# line holds no credential. Only the weekly full-history scan reaches this commit.
+9f03c7d818e2ca827f8a0a91d101a891caf9c4de:infra/systemd/bullpen-stale-claim-reaper.service:curl-auth-user:20

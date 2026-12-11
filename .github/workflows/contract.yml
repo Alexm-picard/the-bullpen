@@ -81,8 +81,10 @@ jobs:
           echo "API did not become healthy:"; tail -40 /tmp/api.log; exit 1
 
       - name: Schemathesis — status-code + response-schema conformance (all but /v1/admin)
+        # hypothesis is pinned because schemathesis allows any 6.x, and a later 6.x dropped
+        # conjecture.utils.many, which hypothesis-jsonschema calls. Bump the two together.
         run: |
-          uvx --from 'schemathesis==4.22.3' schemathesis run http://localhost:8080/v3/api-docs \
+          uvx --from 'schemathesis==4.22.3' --with 'hypothesis==6.168.5' schemathesis run http://localhost:8080/v3/api-docs \
             --exclude-path-regex '/v1/admin' \
             --checks status_code_conformance,response_schema_conformance \
             --max-examples 100 \
