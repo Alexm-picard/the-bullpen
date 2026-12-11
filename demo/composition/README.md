@@ -1,9 +1,9 @@
-# brag.mp4 - HyperFrames composition source
+# demo.mp4 - HyperFrames composition source
 
-The 23s launch video at [`../brag.mp4`](../brag.mp4), rendered from `index.html` by
-[HyperFrames](https://hyperframes.heygen.com). Written by the `/brag` skill on 2026-10-11 against
-the [195] editorial "Front Page" identity; the plan and the handoff brief are
-[`../brag-plan.md`](../brag-plan.md) and [`../composition-brief.md`](../composition-brief.md).
+The 23s launch video at [`../demo.mp4`](../demo.mp4), rendered from `index.html` by
+[HyperFrames](https://hyperframes.heygen.com). Written with a launch-video skill on 2026-10-11 against
+the [195] editorial "Front Page" identity; the handoff brief is
+[`../composition-brief.md`](../composition-brief.md).
 It replaces the September broadcast-era cut, which is in git history.
 
 The composition rebuilds real surfaces in HTML rather than inventing marketing visuals:
@@ -36,7 +36,7 @@ mkdir -p assets/fonts && cp ../../frontend/public/fonts/{inter-normal-{400,500,6
 # GSAP, pinned
 mkdir -p assets/vendor && curl -sL https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js -o assets/vendor/gsap.min.js
 
-# music + SFX - from the /brag skill's bundled assets (resolve <skill-dir> locally; the music
+# music + SFX - from the launch-video skill's bundled assets (resolve <skill-dir> locally; the music
 # track's license terms are unverified upstream, which is why this repo does not redistribute
 # the .mp3). The SFX are CC0 (Kenney.nl).
 mkdir -p assets/music assets/sfx/impact assets/sfx/interface assets/sfx/ui
@@ -53,7 +53,7 @@ The per-frame audio-reactive data is inlined in `index.html`, so no extraction s
 ```bash
 npx hyperframes check                        # the gate: lint + runtime + layout + WCAG AA
 npx hyperframes preview --background         # Studio timeline
-npx hyperframes render --quality looks --output ../brag.mp4
+npx hyperframes render --quality looks --output ../demo.mp4
 ```
 
 `check` must report 0 errors. The `nested_structure_needs_subcomposition` and file-size

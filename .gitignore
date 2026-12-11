@@ -5,6 +5,9 @@
 *.iml
 *.swp
 
+# Local working notes, never published
+private/
+
 # Tool scratch — Playwright MCP console logs + QA screenshots (local only)
 .playwright-mcp/
 

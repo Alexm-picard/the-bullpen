@@ -1,27 +1,36 @@
 # The Bullpen
 
+> **Offline for the off-season.** The live system went offline on 2026-10-29, the day
+> after the 2026 season ended, and stays offline until Opening Day 2027 or the end of the
+> MLB lockout, whichever comes last. The pages at thebullpen.net still load, but with no
+> backend behind them they show labeled sample data or blank figures, not live readings.
+> Everything below describes the system as it ran during the 2026 season: the
+> [screenshots](#screenshots) show it live, and the [video](#the-23-second-tour) recreates
+> its pages.
+
+<!-- SHELF: 2027-04 season end: statsapi.mlb.com/api/v1/seasons?sportId=1&season=2026 postSeasonEndDate = 2026-10-28, read 2026-12-10; decision [215] -->
+
 [![ci-gate](https://github.com/Alexm-picard/the-bullpen/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/Alexm-picard/the-bullpen/actions/workflows/ci-gate.yml)
 [![security](https://github.com/Alexm-picard/the-bullpen/actions/workflows/security.yml/badge.svg)](https://github.com/Alexm-picard/the-bullpen/actions/workflows/security.yml)
-[![site](https://img.shields.io/website?url=https%3A%2F%2Fthebullpen.net&label=thebullpen.net)](https://thebullpen.net)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **[thebullpen.net](https://thebullpen.net)** is a self-hosted baseball analytics platform
 built primarily as an exercise in ML systems engineering: the model registry, shadow A/B
 router, drift detection, and retraining pipeline are written from scratch in Java (no
-MLflow) and operate four calibrated models in production. Training is Python under strict
-temporal cross-validation; serving is a Java 21 / Spring Boot 3 monolith running ONNX
-Runtime in-process (no Python sidecar); the frontend is a React 19 SPA. The whole thing
-runs on one self-hosted box behind a Cloudflare Tunnel and is operated like production:
-monitored, alerted, backed up with rehearsed restore drills, and written up in postmortems
-when it breaks - including a real one, where designed staleness detection caught two months
-of silently degraded features on the live pitch path
+MLflow) and operated four calibrated models in production during the 2026 season. Training
+is Python under strict temporal cross-validation; serving is a Java 21 / Spring Boot 3
+monolith running ONNX Runtime in-process (no Python sidecar); the frontend is a React 19
+SPA. The whole thing ran on one self-hosted box behind a Cloudflare Tunnel and was
+operated like production: monitored, alerted, backed up with rehearsed restore drills, and
+written up in postmortems when it broke - including a real one, where designed staleness
+detection caught two months of silently degraded features on the live pitch path
 ([`2026-08-03_pitcher-form-silent-staleness.md`](docs/postmortems/2026-08-03_pitcher-form-silent-staleness.md)).
 
 **The wrapper is the project; the models are the excuse.**
 
-- **Live site**: https://thebullpen.net/
-- **Ops dashboard**: https://thebullpen.net/ops
-- **Model guide**: https://thebullpen.net/models/guide
+- **Live site** (offline until Opening Day 2027 or the end of the lockout, whichever comes last): https://thebullpen.net/
+- **Ops dashboard** (offline until Opening Day 2027 or the end of the lockout, whichever comes last): https://thebullpen.net/ops
+- **Model guide** (offline until Opening Day 2027 or the end of the lockout, whichever comes last): https://thebullpen.net/models/guide
 - **Repo**: https://github.com/Alexm-picard/the-bullpen
 
 Jump to: [the 23-second tour](#the-23-second-tour) ·
@@ -51,8 +60,8 @@ linked artifact disagree, the artifact wins.
 - **2,400+ tests across three stacks** (1,065 backend, 848 training incl. the four
   fault-injected temporal-leakage suites, 538 frontend) behind regression-floor coverage
   gates - counts as of 2026-12-10; read current numbers from the latest CI run.
-  <!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 214; ls docs/adr/[0-9]*.md | wc -l = 17; ls docs/postmortems/*.md minus README.md = 6; ls docs/drills/*restore* docs/drills/*reboot* | wc -l = 8 -->
-- **214 numbered decisions, 17 ADRs, 6 postmortems, 8 restore/reboot drill reports**
+  <!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 215; ls docs/adr/[0-9]*.md | wc -l = 17; ls docs/postmortems/*.md minus README.md = 6; ls docs/drills/*restore* docs/drills/*reboot* | wc -l = 8 -->
+- **215 numbered decisions, 17 ADRs, 6 postmortems, 8 restore/reboot drill reports**
   (as of 2026-12-10) - [`docs/decisions.md`](docs/decisions.md), [`docs/adr/`](docs/adr/),
   [`docs/postmortems/`](docs/postmortems/), [`docs/drills/`](docs/drills/).
   <!-- SHELF: 2027-04 counted 2026-12-10: grep -cE '^\s*- alert:' infra/prometheus/rules/bullpen-alerts.yml = 34 -->
@@ -98,14 +107,15 @@ linked artifact disagree, the artifact wins.
   bundle-budget, a real axe-core a11y gate (color-contrast included), and the Schemathesis
   API-contract check.
 
-> **What's live vs. showcase (v1):** most of the app pulls real data from the Spring
-> backend - the per-game detail view (`/games/:id`) including the **live next-pitch panel**
-> (pre-pitch champion) and the **pitch-type panel** (calibrated prior), the player lookup +
-> `/players/:id` profile, the `/parks` field explorer, the home page and `/games` slate,
-> the `/accuracy` report cards (with live 30-day reliability charts) + Live Retrospective,
-> and the Ops systems register's Serving / Drift / Retraining / Event log sections (live
-> via `/v1/ops/*`). When the backend cannot be read, the slate pages show a labelled
-> sample slate that says why, and Ops shows a registry-verified roster with every figure
+> **What's live vs. showcase (v1):** with the backend running (it is offline for the
+> off-season), most of the app pulls real data from the Spring backend - the per-game
+> detail view (`/games/:id`) including the **live next-pitch panel** (pre-pitch champion)
+> and the **pitch-type panel** (calibrated prior), the player lookup + `/players/:id`
+> profile, the `/parks` field explorer, the home page and `/games` slate, the `/accuracy`
+> report cards (with live 30-day reliability charts) + Live Retrospective, and the Ops
+> systems register's Serving / Drift / Retraining / Event log sections (live via
+> `/v1/ops/*`). When the backend cannot be read, the slate pages show a labelled sample
+> slate that says why, and Ops shows a registry-verified roster with every figure
 > em-dashed; an empty response is shown as empty, never backfilled ([206]). Still pure
 > showcase from `frontend/src/data/*-fixtures.ts`: the `/parks` factor table, the
 > `/players` landing's Featured Reports + Model Standouts, and the `/players/:id` slug
@@ -115,14 +125,14 @@ linked artifact disagree, the artifact wins.
 
 ## The 23-second tour
 
-[![The Bullpen - 23-second launch video](brag-output/brag.jpg)](brag-output/brag.mp4)
+[![The Bullpen - 23-second launch video](demo/demo.jpg)](demo/demo.mp4)
 
-[`brag-output/brag.mp4`](brag-output/brag.mp4) - the site going to press in its editorial
+[`demo/demo.mp4`](demo/demo.mp4) - the site going to press in its editorial
 edition: the games board, a calibrated next-pitch forecast that says it is not an accuracy
 claim, and the systems register, where a retrain that finished unattended in 96.8 minutes
 still waits on a human promotion. Built from this repo's own tokens, fonts and components
 (game rows and probabilities are illustrative); source and build notes in
-[`brag-output/composition/`](brag-output/composition/README.md).
+[`demo/composition/`](demo/composition/README.md).
 
 ## Screenshots
 
@@ -141,10 +151,11 @@ The live site ([thebullpen.net](https://thebullpen.net)), captured 2026-10-11 in
 ## The models, honestly
 
 Four model families hold CHAMPION stage; each was promoted through the human-gated
-evidence pipeline, and each carries the caveat its own gate defined. Live stages are
-readable at `GET /v1/ops/registry/all`.
+evidence pipeline, and each carries the caveat its own gate defined. With the API up, live
+stages are readable at `GET /v1/ops/registry/all`.
 
-_Stages last verified 2026-10-11; site offline for the off-season._
+_Stages last verified 2026-10-11; site offline for the off-season, so "serves" below describes
+the 2026 season._
 
 <!-- SHELF: 2027-04 GET https://api.thebullpen.net/v1/ops/registry/all (stages; needs the live API, last verified 2026-10-11 per frontend/src/data/ops-claims.ts); decisions [141] [177] [182] [183] -->
 
@@ -163,7 +174,7 @@ promotion is never automated (rule 6).
 
 ## How to try it
 
-The simplest path is the live site above. To run it locally:
+The live site is offline for the off-season (see the note at the top), so run it locally:
 
 ```bash
 # 1. Stateful services (ClickHouse, Prometheus, Grafana). The ClickHouse container is
@@ -229,15 +240,15 @@ re-litigating:
 
 - [System design](docs/design.md) - every locked technical choice with context.
 - [Numbered decisions log](docs/decisions.md) - chronological append-only flat log
-  (214 entries as of 2026-12-10, reversals recorded, never edited).
+  (215 entries as of 2026-12-10, reversals recorded, never edited).
 - [Phased build plan](docs/plan.md) - Phase 0 -> Phase 6, soft-cut priority list,
   two-week review cadence.
 - [`CLAUDE.md`](CLAUDE.md) - non-negotiable discipline rules.
   <!-- SHELF: 2027-04 counted 2026-12-10: ls docs/adr/[0-9]*.md | wc -l = 17 -->
 
 - ADRs (long-form, top ~15% of decisions): [`docs/adr/`](docs/adr/) - 17 as of 2026-12-10.
-- [API reference](docs/api/README.md) - the live spec at
-  [`/v3/api-docs`](https://api.thebullpen.net/v3/api-docs) is the source of truth and is
+- [API reference](docs/api/README.md) - the spec a running backend serves at `/v3/api-docs`
+  (the public one is offline for the off-season) is the source of truth and is
   Schemathesis-fuzzed every CI run; a committed snapshot rides along in
   [`docs/api/openapi.json`](docs/api/openapi.json) and is refreshed periodically.
 
@@ -338,10 +349,10 @@ The Bullpen is a solo project, built with AI assistance, and I want to be exact 
 that means - because "AI-assisted" covers everything from "it wrote my README" to "it made
 every decision for me," and this is neither.
 
-<!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 214; ls docs/adr/[0-9]*.md | wc -l = 17 -->
+<!-- SHELF: 2027-04 counted 2026-12-10: grep -c '^`\[' docs/decisions.md = 215; ls docs/adr/[0-9]*.md | wc -l = 17 -->
 
 **What I owned.** Every architectural decision on this project is mine, and every one is
-written down. The 17 ADRs and 214 numbered decision-log entries (as of 2026-12-10) aren't
+written down. The 17 ADRs and 215 numbered decision-log entries (as of 2026-12-10) aren't
 documentation I generated after the fact - they're the actual record of choices I made and
 defended: why ONNX Runtime in-process instead of a Python sidecar, why a shared-kernel read
 model instead of boundary mappers, why the pre-pitch head's promotion gate is calibration
@@ -418,8 +429,8 @@ redistributed.**
   baseline trips a loud `DriftBaselineMissing` alert rather than silently skipping.
 - **The live pitch path is flag-gated but proven in operation.** The poller chain (MLB
   Stats API client + parser + per-game poll + `pitches_live` writer + the `prediction_log`
-  truth-join by `(game_id, at_bat_index, pitch_number)`) is enabled in prod behind
-  `BULLPEN_INGEST_LIVE_ENABLED` (decision [157]) and has operated against the real MLB
+  truth-join by `(game_id, at_bat_index, pitch_number)`) was enabled in prod on 2026-06-11
+  behind `BULLPEN_INGEST_LIVE_ENABLED` (decision [157]) and operated against the real MLB
   feed - the wiring issue closed completed
   ([#1](https://github.com/Alexm-picard/the-bullpen/issues/1)), and the flagship staleness
   postmortem above is operating evidence from this very path
@@ -473,7 +484,6 @@ redistributed.**
   baselines, the drift-chain validation).
 - **Capacity + limits** - measured ceilings with named bottlenecks in
   [`docs/capacity.md`](docs/capacity.md).
-- **Hiring readiness** (Phase 6) - deliverables tracked in [`docs/hiring/`](docs/hiring/).
 
 ## Repository layout
 
