@@ -17,7 +17,7 @@
 >
 > **References:** decisions [154] (champion-less-by-design) / [157] (poller enabled ingest-only),
 > ADR-0011, the `promote-model` skill (the 6-check gate), `training/data/eval/promotion/`
-> (the sample-stage evidence rows), `docs/handoffs/2026-06-12-post-shadow-registration.md`.
+> (the sample-stage evidence rows).
 
 ---
 

@@ -473,7 +473,6 @@ redistributed.**
   baselines, the drift-chain validation).
 - **Capacity + limits** - measured ceilings with named bottlenecks in
   [`docs/capacity.md`](docs/capacity.md).
-- **Hiring readiness** (Phase 6) - deliverables tracked in [`docs/hiring/`](docs/hiring/).
 
 ## Repository layout
 

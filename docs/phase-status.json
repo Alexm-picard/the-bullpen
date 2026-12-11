@@ -538,7 +538,7 @@
         {
           "label": "Sweep doc referenced from README and Phase 6 hiring-readiness work",
           "done": true,
-          "details": "README's Operating evidence section and docs/hiring/README.md both link 2026-05-30_sweep.md. Reconciled 2026-08-17."
+          "details": "README's Operating evidence section links 2026-05-30_sweep.md. Reconciled 2026-08-17."
         }
       ],
       "mvp_cuts": "Do not cut. If energy limited, SHRINK the number of items in the table \u2014 but produce the document. Even 5 honest hardening items with before/after metrics is better than nothing.",
@@ -589,7 +589,7 @@
         }
       ],
       "mvp_cuts": "Do not cut. This phase IS the resume work; cutting it wastes Phases 0\u20135.",
-      "notes": "(2026-05-25) Scaffolding shipped: docs/hiring/README.md (11-deliverable status table), 60-second-pitch.md (drafted + 30s/15s variants + Q&A + rehearsal log), lessons-learned.md (skeleton pre-seeded from Phases 0-5 surprises), oss-contribution-targets.md (6 ranked candidates - deleted by [193]). Gated deliverables (first real postmortem, recruiter-time-test) land during operation."
+      "notes": "(2026-05-25) Scaffolding shipped (kept outside the repo): README.md (11-deliverable status table), 60-second-pitch.md (drafted + 30s/15s variants + Q&A + rehearsal log), lessons-learned.md (skeleton pre-seeded from Phases 0-5 surprises), oss-contribution-targets.md (6 ranked candidates - deleted by [193]). Gated deliverables (first real postmortem, recruiter-time-test) land during operation."
     }
   ],
   "soft_cut_priority": [

@@ -61,8 +61,7 @@ Triton inference server, no out-of-process model store.
   LightGBM via `onnxmltools`, sklearn via `skl2onnx`, PyTorch via the native
   exporter. Custom Python code at prediction time is impossible.
 - ONNX opset compatibility becomes a real concern — pinning the opset across
-  trainer + runtime is one of the first decisions Phase 0 will lock
-  (`SETUP-NEXT-STEPS.md` step 7).
+  trainer + runtime is one of the first decisions Phase 0 will lock.
 - Feature engineering at _serving_ time must be expressible in Java, since
   there is no Python in the prediction path. The `feature_pipeline.json`
   contract captures this — anything the pipeline cannot express in JSON-
