@@ -43,19 +43,26 @@ Jump to: [the 23-second tour](#the-23-second-tour) ·
 Every figure below is dated and carries its verification source; when a number here and a
 linked artifact disagree, the artifact wins.
 
-<!-- SHELF: 2027-04 docs/capacity.md section 7 (box run 2026-07-07); re-checked against the artifact 2026-12-10 -->
+<!-- SHELF: 2027-04 docs/capacity.md section 7 (box run 2026-07-07); re-checked against the artifact 2026-12-11 -->
 
-- **p99 latency 34 ms, 300 req/s** verified capacity on the single box -
-  [`docs/capacity.md`](docs/capacity.md), box-confirmed 2026-07-07.
+- **Serving stack: 300 req/s on the single box, p99 34 ms, 0 failures in 21,637 requests**
+  (2026-07-07, including a 450 req/s overload stage). This ran a toy model, so it measures
+  HTTP, JSON and routing, not inference. Requests to the real batted-ball champion took
+  9.1 ms at the median, which implies a ceiling of about 110 req/s per core -
+  [`docs/capacity.md`](docs/capacity.md), section 7.
 - **One unattended retrain proven end-to-end**: a queued trigger retrained the serving
   batted-ball model on ~1.2M rows and registered the candidate in **96.8 minutes with zero
   interventions** (2026-07-15). Getting there took 16 attempts across 6 root causes, each
   fixed with a regression test - the ledger is
   [`2026-07-15_c31-retrain-saga.md`](docs/postmortems/2026-07-15_c31-retrain-saga.md).
-  <!-- SHELF: 2027-04 docs/postmortems/2026-07-15_c31-retrain-saga.md ("The quality headline") + decision [178]; re-checked against both 2026-12-10. Registry evalMetrics (GET /v1/ops/registry/all) when the API is back -->
+  <!-- SHELF: 2027-04 re-checked 2026-12-11: docs/postmortems/2026-07-15_c31-retrain-saga.md ("The quality headline") + decision [178]; same-rows fit and score in training/src/bullpen_training/retraining/battedball_outcome.py; real-outcome ECE in training/data/eval/promotion/battedball_outcome_faithful_experiment_results_full.json (champion_full_metrics.ece, challenger_full_metrics.ece) -->
 
-- **Per-park calibration, val-2025 (n=123,345): mean ECE 0.00587 -> 0.00058 after
-  isotonic, 30/30 parks improved** - registry `evalMetrics` for `battedball_outcome`.
+- **Per-park calibration step, val-2025 (n=123,345): mean ECE 0.00587 -> 0.00058 after
+  isotonic, 30/30 parks improved**, for the unpromoted `battedball_outcome` v3 candidate.
+  Read it as a check that the step works, not as held-out accuracy: the calibrators were
+  fitted and scored on the same rows, and the labels are physics-simulated. Against real
+  2025 outcomes the v2 champion's ECE is 0.273, worse than the logistic-regression
+  baseline's 0.016. The app labels it a physics estimate ([163]).
   <!-- SHELF: 2027-04 counted 2026-12-10: grep -rhE '^\s*@Test(\s|\(|$)' backend/src/test | wc -l = 1065; grep -rhE '^\s*(async )?def test_' training/tests --include='*.py' | wc -l = 848; frontend npm run test:coverage = 538 passed -->
 - **2,400+ tests across three stacks** (1,065 backend, 848 training incl. the four
   fault-injected temporal-leakage suites, 538 frontend) behind regression-floor coverage
@@ -161,7 +168,7 @@ the 2026 season._
 
 | Family                  | What it predicts                                                                                                                   | Stage (2026-08-16)                                                                                                                                       | The honest caveat                                                                                                                                                                              |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `battedball_outcome` v2 | Per-park outcome probabilities for a batted ball (physics-retrodicted labels + per-park isotonic calibration, additive carry head) | CHAMPION since 2026-06-30; serves `/parks` and the game page                                                                                             | A calibrated per-park **estimate** ([141]/[163]): outcome calibration is excellent, but the cross-park HR-_ordering_ diagnostic is not yet green - see [Known limitations](#known-limitations) |
+| `battedball_outcome` v2 | Per-park outcome probabilities for a batted ball (physics-retrodicted labels + per-park isotonic calibration, additive carry head) | CHAMPION since 2026-06-30; serves `/parks` and the game page                                                                                             | A calibrated per-park **estimate** ([141]/[163]): outcome calibration is excellent against its physics-simulated labels but poor against real outcomes, and the cross-park HR-_ordering_ diagnostic is not yet green - see [Known limitations](#known-limitations) |
 | `pitch_outcome_pre` v2  | Next-pitch outcome distribution from pre-pitch state (count, matchup, rolling form)                                                | CHAMPION since 2026-07-22 ([182]); serves the game page's next-pitch panel                                                                               | Its declared primary is absolute calibration, not accuracy (ECE 0.0009 vs the 0.02 gate, beating the LR baseline's 0.0016 - [180]/ADR-0014): a well-calibrated distribution, not an oracle     |
 | `pitch_outcome_post` v1 | Refines the outcome using release / early-flight features                                                                          | CHAMPION since 2026-06-20 (gate: Brier 0.104 vs LR 0.149, ECE 0.0013); surfaced retrospectively on `/accuracy` ([177], relocated in the [191] IA rework) | Retrospective by nature - a post-pitch prediction cannot honestly be shown before the pitch. Holdout: 59.1% top-1 / 80.8% top-2 on 237,396 unseen 2026 pitches (#210 committed evidence)       |
 | `pitch_type_pre` v1     | A calibrated **prior** over 7 pitch-type classes for the next pitch                                                                | CHAMPION; serves the game page's pitch-type panel                                                                                                        | Deliberately not marketed on top-1 accuracy (~0.45 - pitch selection is high-entropy). The product is the calibrated distribution, per [183]'s honest-framing constraint                       |
